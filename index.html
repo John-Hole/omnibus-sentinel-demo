@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Omnibus Sentinel — Esempio Dimostrativo Tecnico (Art. 17-bis D.Lgs. 26/2023)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .banner-demo {
+      background: var(--amber-soft);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 22px;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      line-height: 1.2;
+      margin: 0 0 10px;
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .grid-2 .card { margin-bottom: 0; }
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .tag-red { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
+    .tag-green { background: var(--green-soft); color: var(--green); border: 1px solid #a7f3d0; }
+    .pdp-mock {
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 14px;
+      background: #fafafa;
+    }
+    .pdp-title { font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .price-old { text-decoration: line-through; color: #64748b; font-size: 1.05rem; }
+    .price-now { font-size: 1.45rem; font-weight: 800; color: var(--ink); }
+    .badge-disc { background: var(--red); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+    .note-30d-ok { margin-top: 8px; font-size: 0.86rem; color: var(--green); font-weight: 600; }
+    .note-30d-ko { margin-top: 8px; font-size: 0.86rem; color: var(--red); font-weight: 600; }
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .pdf-pages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .pdf-page {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .pdf-page strong { display: block; color: var(--blue); margin-bottom: 4px; font-size: 0.92rem; }
+    .pdf-page span { font-size: 0.86rem; color: var(--muted); }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      margin: 10px 0 0;
+    }
+    .cta-box {
+      background: var(--blue-soft);
+      border: 1px solid #93c5fd;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .cta-box h2 { color: #1e3a8a; }
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      margin-top: 14px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--blue);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 11px 18px;
+      border-radius: 8px;
+      border: 1px solid #1e40af;
+      transition: background-color 0.15s ease;
+    }
+    .cta-btn:hover { background: #1e40af; }
+    .cta-btn:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+    .cta-fallback {
+      font-size: 0.88rem;
+      color: #1e3a8a;
+    }
+    .cta-fallback a {
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+    .kpi-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi b { display: block; font-size: 1.05rem; color: var(--ink); }
+    .kpi small { color: var(--muted); font-size: 0.82rem; }
+    footer {
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="banner-demo" role="note">
+      <strong>Esempio dimostrativo con dati fittizi:</strong> caso anonimo ("ModaVerde Milano") costruito a scopo illustrativo. Nessun negozio reale di terze parti esposto. Pagina statica priva di cookie e priva di tracciamento.
+    </div>
+
+    <header>
+      <div class="eyebrow">Omnibus Sentinel — Supporto Tecnico E-commerce White-Label</div>
+      <h1>Verifica Sconti &amp; Storico Prezzi 30 Giorni (D.Lgs. 26/2023)</h1>
+      <p>
+        In vista dei <strong>Saldi Invernali 2027 (5 gennaio 2027)</strong>, ogni ribasso promozionale deve esporre il prezzo più basso applicato nei 30 giorni precedenti (finestra dal 6 dicembre 2026). Ecco in 30 secondi cosa controlliamo per le Web Agency e cosa consegniamo in un singolo <strong>PDF visivo white-label</strong> per cliente.
+      </p>
+    </header>
+
+    <section aria-labelledby="sec-confronto">
+      <h2 id="sec-confronto" style="margin-bottom: 10px;">1. Cosa vede l'utente sul sito vs Cosa richiede l'Art. 17-bis</h2>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag tag-red">ESPOSIZIONE NON CONFORME</span>
+          <div class="pdp-mock">
+            <div class="pdp-title">ModaVerde Milano — Giacca Lana Merinos (Demo Shopify)</div>
+            <div class="price-row">
+              <span class="price-old">149,00 €</span>
+              <span class="price-now">89,00 €</span>
+              <span class="badge-disc">-40%</span>
+            </div>
+            <div class="note-30d-ko">Prezzo barrato gonfiato a "listino" senza indicazione del minimo 30gg (due settimane prima era a 99,00 €).</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag tag-green">ESPOSIZIONE CORRETTA (DOPO BONIFICA)</span>
+          <div class="pdp-mock">
+            <div class="pdp-title">ModaVerde Milano — Giacca Lana Merinos (Demo Shopify)</div>
+            <div class="price-row">
+              <span class="price-old">99,00 €</span>
+              <span class="price-now">89,00 €</span>
+              <span class="badge-disc">-10%</span>
+            </div>
+            <div class="note-30d-ok">Prezzo più basso applicato negli ultimi 30 giorni: 99,00 € (rilevato il 14/12/2026).</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sec-grafico">
+      <h2 id="sec-grafico">2. Perché uno screenshot isolato non basta: lo storico cronologico a 30 giorni</h2>
+      <p>
+        Uno screenshot fatto il giorno dei saldi fotografa solo la grafica esposta, ma non dimostra quale sia stato il minimo reale dei 30 giorni precedenti. Il nostro collector salva uno snapshot giornaliero (prezzo di vendita, eventuale barrato e dicitura 30gg) per documentare l'andamento cronologico.
+      </p>
+      <div class="chart-wrap">
+        <svg viewBox="0 0 680 220" role="img" aria-label="Grafico dimostrativo andamento prezzi su 30 giorni">
+          <rect x="0" y="0" width="680" height="220" fill="#f8fafc" />
+          <!-- Grid -->
+          <line x1="60" y1="30" x2="650" y2="30" stroke="#e2e8f0" stroke-width="1" />
+          <line x1="60" y1="80" x2="650" y2="80" stroke="#e2e8f0" stroke-width="1" />
+          <line x1="60" y1="130" x2="650" y2="130" stroke="#e2e8f0" stroke-width="1" />
+          <line x1="60" y1="180" x2="650" y2="180" stroke="#cbd5e1" stroke-width="1.2" />
+          <!-- Y labels -->
+          <text x="12" y="34" font-size="11" fill="#475569">150 €</text>
+          <text x="12" y="84" font-size="11" fill="#475569">125 €</text>
+          <text x="12" y="134" font-size="11" fill="#475569">100 €</text>
+          <text x="18" y="184" font-size="11" fill="#475569">75 €</text>
+          <!-- Min 30d line (99 EUR -> y ~ 132) -->
+          <line x1="60" y1="132" x2="650" y2="132" stroke="#047857" stroke-width="1.5" stroke-dasharray="6,4" />
+          <text x="68" y="150" font-size="11" font-weight="700" fill="#047857">Minimo osservato 30gg: 99,00 € (14/12)</text>
+          <!-- Claimed crossed-out price (149 EUR -> y = 32) -->
+          <line x1="470" y1="32" x2="650" y2="32" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,3" />
+          <text x="440" y="23" font-size="11" font-weight="700" fill="#b91c1c">Barrato esposto: 149,00 €</text>
+          <!-- Real price polyline -->
+          <polyline fill="none" stroke="#1d4ed8" stroke-width="2.6"
+            points="60,92 150,92 230,132 310,132 390,92 470,32 560,152 650,152" />
+          <circle cx="60" cy="92" r="4" fill="#1d4ed8" />
+          <circle cx="150" cy="92" r="4" fill="#1d4ed8" />
+          <circle cx="230" cy="132" r="4" fill="#047857" />
+          <circle cx="310" cy="132" r="4" fill="#047857" />
+          <circle cx="390" cy="92" r="4" fill="#1d4ed8" />
+          <circle cx="470" cy="32" r="4" fill="#b91c1c" />
+          <circle cx="560" cy="152" r="4" fill="#1d4ed8" />
+          <circle cx="650" cy="152" r="4" fill="#1d4ed8" />
+          <!-- X labels -->
+          <text x="50" y="202" font-size="11" fill="#475569">06/12 (Giorno 1)</text>
+          <text x="215" y="202" font-size="11" fill="#475569">14/12 (Min 99 €)</text>
+          <text x="415" y="202" font-size="11" fill="#475569">26/12 (Rialzo 149 €)</text>
+          <text x="550" y="202" font-size="11" fill="#475569">05/01 (Saldi 89 €)</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sec-pdf">
+      <h2 id="sec-pdf">3. Struttura del PDF Visivo White-Label (1 Cliente per Documento)</h2>
+      <p>
+        Ogni web agency riceve un <strong>PDF dedicato al singolo negozio (2–3 pagine)</strong>, senza archivi multi-negozio. Su richiesta forniamo anche l'export tabellare CSV o una vista privata in sola lettura.
+      </p>
+      <div class="pdf-pages">
+        <div class="pdf-page">
+          <strong>Sezione 1 — Sintesi &amp; KPI</strong>
+          <span>Esito display attuale, prezzo di vendita vs riferimento esposto, giorni raccolti su 30 e minimo osservato.</span>
+        </div>
+        <div class="pdf-page">
+          <strong>Sezione 2 — Prova Visiva Browser</strong>
+          <span>Ritaglio reale della scheda prodotto catturato con browser automatico (banner cookie gestito) + campi JSON-LD/DOM.</span>
+        </div>
+        <div class="pdf-page">
+          <strong>Sezione 3 — Storico &amp; Fix CMS</strong>
+          <span>Grafico cronologico, tabella checkpoint e snippet tecnico mirato per il solo CMS rilevato (Shopify, WooCommerce, PrestaShop o Magento).</span>
+        </div>
+      </div>
+      <pre><code>{% if product.compare_at_price &gt; product.price %}
+  {% assign min_30d = product.metafields.custom.omnibus_min_30d %}
+  {% if min_30d != blank %}
+    &lt;p class="omnibus-30d"&gt;Prezzo più basso ultimi 30 gg: {{ min_30d | money }}&lt;/p&gt;
+  {% endif %}
+{% endif %}</code></pre>
+    </section>
+
+    <section class="cta-box" aria-labelledby="sec-collab">
+      <h2 id="sec-collab">4. Collaborazione Occasionale Una Tantum (Web Agency &amp; E-commerce)</h2>
+      <p>
+        Formula senza abbonamenti ricorrenti né costi fissi: sia le <strong>Web Agency</strong> (in modalità white-label per i propri clienti) sia i <strong>singoli negozi e-commerce italiani</strong> possono richiedere una prima verifica dimostrativa su 1 scheda prodotto in sconto e ricevere un PDF visivo dedicato su risposta.
+      </p>
+      <div class="kpi-list">
+        <div class="kpi">
+          <b>150 € lordi una tantum</b>
+          <small>Prestazione occasionale art. 2222 c.c. (120 € netti + 30 € ritenuta per sostituti d'imposta; + 2 € bollo su ricevuta)</small>
+        </div>
+        <div class="kpi">
+          <b>350 € – 600 € rivendita</b>
+          <small>Margine operativo tipico per l'agenzia sul pacchetto pre-saldi</small>
+        </div>
+        <div class="kpi">
+          <b>Supporto Tecnico</b>
+          <small>Documento informativo tecnico, non sostituisce la consulenza legale</small>
+        </div>
+      </div>
+      <div class="cta-actions">
+        <a class="cta-btn" href="mailto:giovannibuco2009@gmail.com?subject=Richiesta%20verifica%20tecnica%20Omnibus%20Sentinel&amp;body=Ciao%20Giovanni%2C%0A%0Avorrei%20richiedere%20una%20verifica%20dimostrativa%20su%20questa%20scheda%20prodotto%3A%0AURL%3A%20%0A">Richiedi una verifica dimostrativa su 1 prodotto</a>
+        <span class="cta-fallback">Oppure scrivi a <a href="mailto:giovannibuco2009@gmail.com">giovannibuco2009@gmail.com</a></span>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Nota di trasparenza:</strong> Pagina statica dimostrativa di esempio tecnico (zero cookie, zero analytics, zero moduli di pagamento online). Contatto diretto: <a href="mailto:giovannibuco2009@gmail.com">giovannibuco2009@gmail.com</a>. Le eventuali collaborazioni occasionali una tantum sono gestite su richiesta diretta con ricevuta ex art. 2222 c.c. (con ritenuta d'acconto 20% per i soggetti sostituti d'imposta).
+    </footer>
+  </main>
+</body>
+</html>
