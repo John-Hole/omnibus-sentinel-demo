@@ -4,348 +4,2130 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Omnibus Sentinel — Esempio Dimostrativo Tecnico (Art. 17-bis D.Lgs. 26/2023)</title>
+  <link rel="icon" href="data:,">
+  <title>Omnibus Sentinel — Sistemazione sconti Omnibus pre-Saldi (Art. 17-bis D.Lgs. 26/2023)</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --blue: #1d4ed8;
-      --blue-soft: #eff6ff;
-      --red: #b91c1c;
-      --red-soft: #fef2f2;
-      --green: #047857;
-      --green-soft: #ecfdf5;
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
+      --bg: #F8F7F4;
+      --bg-alt: #F1EFEA;
+      --surface: #FDFCFA;
+      --surface-chrome: #F5F3EE;
+      --studio-img: #EFECE5;
+
+      --ink: #171614;
+      --ink-secondary: #57534E;
+      --ink-muted: #66615B;
+
+      --border: #DFDCD4;
+      --border-subtle: #E8E5DD;
+      --border-strong: #CEC9BE;
+
+      --accent: #1C3553;
+      --accent-hover: #14273E;
+      --accent-tint: #EDF1F6;
+      --accent-border: #C5D0DF;
+      --on-accent: #FAF9F6;
+      --on-accent-muted: #D8DDE6;
+
+      --err: #9F2B23;
+      --err-tint: #F9EEEC;
+      --err-border: #E8C5C0;
+
+      --ok: #1B5E43;
+      --ok-tint: #ECF5F0;
+      --ok-border: #BFE0CF;
+
+      --camel-main: #B8986E;
+      --camel-dark: #9B7D56;
+      --camel-light: #CCAe88;
+
+      --font-serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Palatino Linotype", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Cantarell", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+      --max-w: 72rem;
+      --gutter: clamp(1.125rem, 4vw, 2.75rem);
+      --band-pad: clamp(3rem, 5.5vw, 5rem);
+
+      --r-card: 14px;
+      --r-lg: 16px;
+      --r-md: 10px;
+      --r-btn: 8px;
+      --r-sm: 6px;
+
+      --shadow-sm: 0 1px 2px rgba(23, 22, 20, 0.04), 0 4px 12px -4px rgba(23, 22, 20, 0.05);
+      --shadow-md: 0 1px 2px rgba(23, 22, 20, 0.04), 0 14px 32px -12px rgba(23, 22, 20, 0.09);
     }
-    * { box-sizing: border-box; }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      text-align: start;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    .wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
-    .banner-demo {
-      background: var(--amber-soft);
-      border: 1px solid #f59e0b;
-      color: #78350f;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      margin-bottom: 20px;
+
+    .skip-link {
+      position: absolute;
+      inset-block-start: -100%;
+      inset-inline-start: 1rem;
+      z-index: 100;
+      padding: 0.75rem 1.125rem;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      border-radius: var(--r-btn);
     }
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px 22px;
-      margin-bottom: 20px;
+
+    .skip-link:focus-visible {
+      inset-block-start: 0.75rem;
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
     }
-    .eyebrow {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 6px;
+
+    :where(a:any-link):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
     }
-    h1 {
-      font-size: clamp(1.45rem, 3vw, 2.05rem);
-      line-height: 1.2;
-      margin: 0 0 10px;
-    }
-    h2 {
-      font-size: 1.2rem;
-      margin: 0 0 12px;
-      color: var(--ink);
-    }
-    p { margin: 0 0 12px; color: var(--muted); }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-    .grid-2 .card { margin-bottom: 0; }
-    .tag {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .tag-red { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
-    .tag-green { background: var(--green-soft); color: var(--green); border: 1px solid #a7f3d0; }
-    .pdp-mock {
-      border: 1px dashed #94a3b8;
-      border-radius: 10px;
-      padding: 14px;
-      background: #fafafa;
-    }
-    .pdp-title { font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-    .price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .price-old { text-decoration: line-through; color: #64748b; font-size: 1.05rem; }
-    .price-now { font-size: 1.45rem; font-weight: 800; color: var(--ink); }
-    .badge-disc { background: var(--red); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
-    .note-30d-ok { margin-top: 8px; font-size: 0.86rem; color: var(--green); font-weight: 600; }
-    .note-30d-ko { margin-top: 8px; font-size: 0.86rem; color: var(--red); font-weight: 600; }
-    .chart-wrap {
+
+    .container {
       width: 100%;
-      overflow-x: auto;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 10px;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
     }
-    svg { width: 100%; height: auto; display: block; }
-    .pdf-pages {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      color: var(--ink);
+      text-wrap: balance;
     }
-    .pdf-page {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      background: #f8fafc;
+
+    p {
+      margin: 0 0 1rem;
+      color: var(--ink-secondary);
+      text-wrap: pretty;
+      overflow-wrap: break-word;
     }
-    .pdf-page strong { display: block; color: var(--blue); margin-bottom: 4px; font-size: 0.92rem; }
-    .pdf-page span { font-size: 0.86rem; color: var(--muted); }
-    pre {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 14px;
-      border-radius: 10px;
-      overflow-x: auto;
-      font-size: 0.83rem;
-      line-height: 1.45;
-      margin: 10px 0 0;
+
+    p:last-child {
+      margin-bottom: 0;
     }
-    .cta-box {
-      background: var(--blue-soft);
-      border: 1px solid #93c5fd;
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 20px;
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
     }
-    .cta-box h2 { color: #1e3a8a; }
-    .cta-actions {
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nowrap-range {
+      white-space: nowrap;
+    }
+
+    /* ── Header ───────────────────────────────────────────── */
+    .site-header {
+      background: var(--bg);
+    }
+
+    .demo-strip {
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-block: 0.4375rem;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .demo-strip p {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .header-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px 16px;
-      margin-top: 14px;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--border);
     }
-    .cta-btn {
-      display: inline-block;
-      background: var(--blue);
-      color: #ffffff;
-      text-decoration: none;
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6875rem;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.875rem;
+      height: 1.875rem;
+      border-radius: 7px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-family: var(--font-serif);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.125rem 0.5rem;
+    }
+
+    .brand-name {
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      padding: 11px 18px;
-      border-radius: 8px;
-      border: 1px solid #1e40af;
-      transition: background-color 0.15s ease;
+      letter-spacing: -0.015em;
+      color: var(--ink);
     }
-    .cta-btn:hover { background: #1e40af; }
-    .cta-btn:focus-visible {
-      outline: 3px solid #93c5fd;
-      outline-offset: 2px;
+
+    .brand-role {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
     }
-    .cta-fallback {
-      font-size: 0.88rem;
-      color: #1e3a8a;
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
     }
-    .cta-fallback a {
-      color: #1e3a8a;
+
+    .header-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--accent);
+    }
+
+    /* ── Buttons ──────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 2.875rem;
+      padding: 0.6875rem 1.1875rem;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-decoration: none;
+      border-radius: var(--r-btn);
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+      box-shadow: 0 1px 2px rgba(23, 22, 20, 0.08);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--on-accent);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-chrome);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-on-dark {
+      background: var(--on-accent);
+      border-color: var(--on-accent);
+      color: var(--accent);
+    }
+
+    .btn-on-dark:hover {
+      background: #ECEAE4;
+      border-color: #ECEAE4;
+      color: var(--accent-hover);
+    }
+
+    /* ── Hero ─────────────────────────────────────────────── */
+    .hero {
+      padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 5.5vw, 4.75rem);
+      background: var(--bg);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      margin-bottom: 0.875rem;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 1.35rem + 2.3vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.125rem;
+      max-width: 19ch;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 54ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 0.875rem;
+      margin-bottom: 1.375rem;
+    }
+
+    .hero-trust {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    .hero-trust strong {
+      color: var(--ink);
+    }
+
+    /* Hero Preview Card */
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .preview-chrome {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6875rem 1rem;
+      background: var(--surface-chrome);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .chrome-dots {
+      display: inline-flex;
+      gap: 0.3125rem;
+      flex-shrink: 0;
+    }
+
+    .chrome-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: #CFCAC0;
+    }
+
+    .chrome-url {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-body {
+      padding: 1.25rem;
+    }
+
+    .preview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .preview-head-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .chip-subtle {
+      display: inline-block;
+      padding: 0.1875rem 0.5rem;
+      background: var(--accent-tint);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--r-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-rows {
+      display: grid;
+      gap: 0.625rem;
+      margin-bottom: 1rem;
+    }
+
+    .preview-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.25rem 0.75rem;
+      align-items: center;
+      padding: 0.75rem 0.875rem;
+      border-radius: var(--r-md);
+      border: 1px solid transparent;
+    }
+
+    .preview-row--err {
+      background: var(--err-tint);
+      border-color: var(--err-border);
+    }
+
+    .preview-row--ok {
+      background: var(--ok-tint);
+      border-color: var(--ok-border);
+    }
+
+    .preview-row-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .preview-row--err .preview-row-label {
+      color: var(--err);
+    }
+
+    .preview-row--ok .preview-row-label {
+      color: var(--ok);
+    }
+
+    .preview-row-sub {
+      grid-column: 1;
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    .preview-row-price {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-del {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    .preview-now {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.375rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .preview-pct {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.0625rem 0.3125rem;
+      border-radius: 4px;
+      color: var(--surface);
+    }
+
+    .preview-pct--err {
+      background: var(--err);
+    }
+
+    .preview-pct--ok {
+      background: var(--ok);
+    }
+
+    .sparkline-box {
+      padding: 0.625rem 0.75rem 0.5rem;
+      border-radius: var(--r-md);
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 1rem;
+    }
+
+    .sparkline-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sparkline-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .preview-foot {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1rem;
+      padding-top: 0.875rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .preview-stat {
+      min-width: 0;
+    }
+
+    .preview-stat:last-child {
+      padding-inline-start: 1rem;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .preview-stat-k {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.125rem;
+    }
+
+    .preview-stat-v {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-stat-s {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* ── Bands & Section Headers ──────────────────────────── */
+    .band {
+      padding-block: var(--band-pad);
+      background: var(--bg);
+    }
+
+    .band--alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      max-width: 40rem;
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.05rem);
+      line-height: 1.16;
+      letter-spacing: -0.018em;
+      margin-bottom: 0.6875rem;
+    }
+
+    .section-head p {
+      max-width: 58ch;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* ── Section: Before / After PDP Comparison ───────────── */
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .pdp-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .pdp-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6875rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border-bottom: 1px solid transparent;
+    }
+
+    .pdp-banner--err {
+      background: var(--err-tint);
+      border-bottom-color: var(--err-border);
+      color: var(--err);
+    }
+
+    .pdp-banner--ok {
+      background: var(--ok-tint);
+      border-bottom-color: var(--ok-border);
+      color: var(--ok);
+    }
+
+    .pdp-banner-icon {
+      width: 0.9375rem;
+      height: 0.9375rem;
+      flex-shrink: 0;
+    }
+
+    .pdp-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1.25rem;
+    }
+
+    .pdp-top {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      margin-bottom: 1.125rem;
+    }
+
+    .pdp-thumb {
+      width: 4.625rem;
+      height: 5.5rem;
+      border-radius: var(--r-md);
+      background: var(--studio-img);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pdp-thumb svg {
+      width: 3.5rem;
+      height: 4.25rem;
+      display: block;
+    }
+
+    .pdp-identity {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pdp-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.125rem 0.625rem;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.375rem;
+    }
+
+    .pdp-sku {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdp-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .pdp-variant {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4375rem;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .swatch {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 3px;
+      background: var(--camel-main);
+      border: 1px solid rgba(23, 22, 20, 0.18);
+      flex-shrink: 0;
+    }
+
+    .pdp-sizes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.375rem;
+      margin-bottom: 1.125rem;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .size-label {
+      margin-inline-end: 0.25rem;
+    }
+
+    .size-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 2.125rem;
+      min-block-size: 1.875rem;
+      padding-inline: 0.4375rem;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .size-chip--active {
+      background: var(--surface);
+      border-color: var(--ink);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .pdp-price-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.375rem 0.75rem;
+      padding-block: 0.875rem;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1rem;
+    }
+
+    .price-old {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.0625rem;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .price-now {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.625rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .disc-badge {
+      display: inline-block;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--r-sm);
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--surface);
+    }
+
+    .disc-badge--err {
+      background: var(--err);
+    }
+
+    .disc-badge--ok {
+      background: var(--ok);
+    }
+
+    .pdp-callout {
+      flex: 1;
+      padding: 0.875rem 1rem;
+      border-radius: var(--r-md);
+      border: 1px solid transparent;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .pdp-callout--err {
+      background: var(--err-tint);
+      border-color: var(--err-border);
+      color: var(--ink-secondary);
+    }
+
+    .pdp-callout--ok {
+      background: var(--ok-tint);
+      border-color: var(--ok-border);
+      color: var(--ink-secondary);
+    }
+
+    .pdp-callout-title {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .pdp-callout--err .pdp-callout-title {
+      color: var(--err);
+    }
+
+    .pdp-callout--ok .pdp-callout-title {
+      color: var(--ok);
+    }
+
+    .pdp-foot {
+      margin: auto 0 0;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* ── Section: 30-Day Price Chart ──────────────────────── */
+    .chart-card {
+      margin: 0;
+      padding: 1.125rem 0.9375rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      margin-bottom: 1rem;
+    }
+
+    .chart-title {
+      font-family: var(--font-serif);
+      font-size: 1.1875rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .chart-sub {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      list-style: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4375rem;
+    }
+
+    .legend-swatch {
+      width: 1.125rem;
+      height: 0;
+      border-top: 2.5px solid var(--accent);
+      border-radius: 2px;
+    }
+
+    .legend-swatch--ok {
+      border-top: 2px dashed var(--ok);
+    }
+
+    .legend-swatch--err {
+      border-top: 2px dashed var(--err);
+    }
+
+    .chart-svg-wrap {
+      width: 100%;
+      margin-block: 0.5rem 1.25rem;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-tick {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      fill: #66615B;
+    }
+
+    .svg-chip-text {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
       font-weight: 600;
     }
-    .kpi-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+
+    .svg-date {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
     }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid #bfdbfe;
-      border-radius: 8px;
-      padding: 10px 12px;
+
+    .svg-date-sub {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      fill: #66615B;
     }
-    .kpi b { display: block; font-size: 1.05rem; color: var(--ink); }
-    .kpi small { color: var(--muted); font-size: 0.82rem; }
-    footer {
-      font-size: 0.82rem;
-      color: var(--muted);
+
+    .checkpoint-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
       border-top: 1px solid var(--border);
-      padding-top: 14px;
+    }
+
+    .checkpoint-table th,
+    .checkpoint-table td {
+      padding: 0.75rem 0.5rem;
+      text-align: start;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    .checkpoint-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .checkpoint-table th:first-child,
+    .checkpoint-table td:first-child {
+      padding-inline-start: 0;
+    }
+
+    .checkpoint-table th:last-child,
+    .checkpoint-table td:last-child {
+      padding-inline-end: 0;
+    }
+
+    .checkpoint-table thead th {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checkpoint-table .col-date {
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .checkpoint-table .col-price {
+      white-space: nowrap;
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .checkpoint-table th.col-price {
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .checkpoint-table .cell-note {
+      color: var(--ink-secondary);
+    }
+
+    .row-min .col-price {
+      color: var(--ok);
+    }
+
+    .row-high .col-price {
+      color: var(--err);
+    }
+
+    .chart-note {
+      margin: 0.875rem 0 0;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* ── Section: Turnkey Service + Fiscal Panel ──────────── */
+    .service-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 2.125rem minmax(0, 1fr);
+      gap: 0.75rem 1.125rem;
+      padding-block: 1.375rem;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--r-btn);
+      background: var(--accent-tint);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      margin-top: 0.125rem;
+    }
+
+    .step-body h3 {
+      font-family: var(--font-sans);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 0.375rem;
+    }
+
+    .step-body p {
+      font-size: 0.9375rem;
+      line-height: 1.58;
+      max-width: 58ch;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-note {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .fiscal-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: 1.5rem;
+    }
+
+    .fiscal-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.375rem;
+    }
+
+    .fiscal-price {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.5rem;
+      margin-bottom: 0.625rem;
+    }
+
+    .fiscal-amount {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fiscal-unit {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .fiscal-card h3 {
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin: 1rem 0 0.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .fiscal-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .fiscal-row {
+      padding: 0.75rem 0.875rem;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .fiscal-row-title {
+      display: block;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.1875rem;
+    }
+
+    /* ── Section: White-Label Web Agency ──────────────────── */
+    .agency-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .agency-copy h2 {
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.05rem);
+      line-height: 1.16;
+      letter-spacing: -0.018em;
+      margin-bottom: 0.75rem;
+    }
+
+    .agency-copy p {
+      max-width: 54ch;
+    }
+
+    .fiscal-intro {
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .agency-points {
+      margin: 1.125rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      max-width: 54ch;
+    }
+
+    .agency-points li {
+      position: relative;
+      padding-inline-start: 1.25rem;
+    }
+
+    .agency-points li::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0.125rem;
+      inset-block-start: 0.625rem;
+      width: 0.4375rem;
+      height: 0.4375rem;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .margin-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-sm);
+      padding: 1.5rem;
+    }
+
+    .margin-card-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 0.875rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .margin-list {
+      margin: 0;
+      display: grid;
+      gap: 0.875rem;
+    }
+
+    .margin-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.875rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .margin-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .margin-row dt {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .margin-row dt small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .margin-row dd {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      font-weight: 600;
+      line-height: 1.15;
+      white-space: nowrap;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .margin-row--highlight {
+      padding: 0.875rem 1rem;
+      border-radius: var(--r-md);
+      background: var(--ok-tint);
+      border: 1px solid var(--ok-border);
+      border-bottom: 1px solid var(--ok-border);
+    }
+
+    .margin-row--highlight dt {
+      font-weight: 600;
+      color: var(--ok);
+    }
+
+    .margin-row--highlight dt small {
+      font-weight: 400;
+      color: var(--ink-secondary);
+    }
+
+    .margin-row--highlight dd {
+      color: var(--ok);
+    }
+
+    /* ── Section: Dark Slate Final CTA ────────────────────── */
+    .cta-section {
+      padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+      background: var(--bg);
+    }
+
+    .cta-panel {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-radius: var(--r-lg);
+      padding: clamp(1.75rem, 4.5vw, 3.25rem);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem 3rem;
+      align-items: center;
+    }
+
+    .cta-kicker {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-accent-muted);
+      margin-bottom: 0.625rem;
+    }
+
+    .cta-panel h2 {
+      color: var(--on-accent);
+      font-size: clamp(1.55rem, 1.25rem + 1vw, 2.15rem);
+      line-height: 1.16;
+      letter-spacing: -0.018em;
+      margin-bottom: 0.75rem;
+      max-width: 24ch;
+    }
+
+    .cta-panel p {
+      color: var(--on-accent-muted);
+      max-width: 54ch;
+    }
+
+    .cta-panel strong {
+      color: var(--on-accent);
+    }
+
+    .cta-bullets {
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.4375rem;
+      font-size: 0.9375rem;
+      color: var(--on-accent-muted);
+    }
+
+    .cta-bullets li {
+      position: relative;
+      padding-inline-start: 1.25rem;
+    }
+
+    .cta-bullets li::before {
+      content: "✓";
+      position: absolute;
+      inset-inline-start: 0;
+      color: var(--on-accent);
+      font-weight: 700;
+    }
+
+    .cta-action-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.875rem;
+    }
+
+    .cta-mail-note {
+      font-size: 0.875rem;
+      color: var(--on-accent-muted);
+      margin: 0;
+    }
+
+    .cta-mail-link {
+      display: inline-block;
+      padding-block: 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-accent);
+      text-decoration: underline;
+      text-decoration-color: rgba(250, 249, 246, 0.55);
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .cta-mail-link:hover {
+      color: #FFFFFF;
+      text-decoration-color: #FFFFFF;
+    }
+
+    .cta-panel :where(a:any-link):focus-visible {
+      outline: 3px solid var(--on-accent);
+      outline-offset: 3px;
+    }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    .site-footer {
+      background: var(--bg);
+      padding-block: 1.5rem 2.75rem;
+    }
+
+    .footer-inner {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem 2.5rem;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner p {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      max-width: 62ch;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-inner p:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer-email {
+      display: inline-block;
+      padding-block: 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
+    }
+
+    /* ── Responsive ───────────────────────────────────────── */
+    @media (max-width: 35.99rem) {
+      .checkpoint-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+
+      .checkpoint-table tbody {
+        display: block;
+      }
+
+      .checkpoint-table tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.25rem 0.75rem;
+        padding-block: 0.75rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .checkpoint-table tr:last-child {
+        border-bottom: 0;
+      }
+
+      .checkpoint-table td {
+        padding: 0;
+        border-bottom: 0;
+      }
+
+      .checkpoint-table .cell-note {
+        grid-column: 1 / -1;
+        font-size: 0.8125rem;
+        line-height: 1.45;
+      }
+    }
+
+    @media (min-width: 40rem) {
+      .chart-card {
+        padding: 1.75rem 2rem;
+      }
+
+      .svg-tick {
+        font-size: 12px;
+      }
+
+      .svg-chip-text {
+        font-size: 11.5px;
+      }
+
+      .svg-date {
+        font-size: 12px;
+      }
+
+      .svg-date-sub {
+        font-size: 11px;
+      }
+
+      .header-nav {
+        display: flex;
+      }
+    }
+
+    @media (min-width: 48rem) {
+      .pdp-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-inner {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    @media (min-width: 56rem) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.94fr);
+        gap: clamp(2.5rem, 4.5vw, 4rem);
+      }
+
+      .service-grid {
+        grid-template-columns: minmax(0, 1.32fr) minmax(19rem, 0.85fr);
+        gap: clamp(2.25rem, 4vw, 3.75rem);
+      }
+
+      .agency-grid {
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+        gap: clamp(2rem, 4vw, 4rem);
+      }
+
+      .cta-grid {
+        grid-template-columns: minmax(0, 1.35fr) auto;
+      }
+
+      .cta-action-box {
+        align-items: flex-end;
+        text-align: end;
+      }
+    }
+
+    /* ── Accessibility Preferences ────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .btn,
+      .header-nav a {
+        transition: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .btn,
+      .pdp-card,
+      .chart-card,
+      .fiscal-card,
+      .margin-card,
+      .preview-card,
+      .cta-panel {
+        border: 1px solid CanvasText;
+      }
+
+      :where(a:any-link):focus-visible {
+        outline: 3px solid Highlight;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="banner-demo" role="note">
-      <strong>Esempio dimostrativo con dati fittizi:</strong> caso anonimo ("ModaVerde Milano") costruito a scopo illustrativo. Nessun negozio reale di terze parti esposto. Pagina statica priva di cookie e priva di tracciamento.
+  <a class="skip-link" href="#contenuto">Vai al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="demo-strip">
+      <div class="container">
+        <p>Esempio dimostrativo con dati fittizi ("ModaVerde Milano") · Zero cookie · Zero tracciamento</p>
+      </div>
     </div>
-
-    <header>
-      <div class="eyebrow">Omnibus Sentinel — Supporto Tecnico E-commerce White-Label</div>
-      <h1>Verifica Sconti &amp; Storico Prezzi 30 Giorni (D.Lgs. 26/2023)</h1>
-      <p>
-        In vista dei <strong>Saldi Invernali 2027 (5 gennaio 2027)</strong>, ogni ribasso promozionale deve esporre il prezzo più basso applicato nei 30 giorni precedenti (finestra dal 6 dicembre 2026). Ecco in 30 secondi cosa controlliamo per le Web Agency e cosa consegniamo in un singolo <strong>PDF visivo white-label</strong> per cliente.
-      </p>
-    </header>
-
-    <section aria-labelledby="sec-confronto">
-      <h2 id="sec-confronto" style="margin-bottom: 10px;">1. Cosa vede l'utente sul sito vs Cosa richiede l'Art. 17-bis</h2>
-      <div class="grid-2">
-        <article class="card">
-          <span class="tag tag-red">ESPOSIZIONE NON CONFORME</span>
-          <div class="pdp-mock">
-            <div class="pdp-title">ModaVerde Milano — Giacca Lana Merinos (Demo Shopify)</div>
-            <div class="price-row">
-              <span class="price-old">149,00 €</span>
-              <span class="price-now">89,00 €</span>
-              <span class="badge-disc">-40%</span>
-            </div>
-            <div class="note-30d-ko">Prezzo barrato gonfiato a "listino" senza indicazione del minimo 30gg (due settimane prima era a 99,00 €).</div>
+    <div class="container">
+      <div class="header-bar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <div class="brand-text">
+            <span class="brand-name">Omnibus Sentinel</span>
+            <span class="brand-role">Supporto Tecnico E-commerce</span>
           </div>
-        </article>
+        </div>
+        <nav class="header-nav" aria-label="Sezioni della pagina">
+          <a href="#confronto">Confronto</a>
+          <a href="#intervento">Come funziona</a>
+          <a href="#agenzie">Web Agency</a>
+        </nav>
+      </div>
+    </div>
+  </header>
 
-        <article class="card">
-          <span class="tag tag-green">ESPOSIZIONE CORRETTA (DOPO BONIFICA)</span>
-          <div class="pdp-mock">
-            <div class="pdp-title">ModaVerde Milano — Giacca Lana Merinos (Demo Shopify)</div>
-            <div class="price-row">
-              <span class="price-old">99,00 €</span>
-              <span class="price-now">89,00 €</span>
-              <span class="badge-disc">-10%</span>
+  <main id="contenuto">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="kicker">Art. 17-bis Codice del Consumo · D.Lgs. 26/2023</span>
+            <h1>Sistemiamo gli sconti Omnibus del tuo negozio prima dei Saldi del 5 gennaio 2027.</h1>
+            <p class="hero-lead">
+              <strong>Non vendiamo un dossier PDF da leggere.</strong> Configuriamo direttamente sul vostro e-commerce lo storico automatico dei prezzi a 30 giorni e la dicitura obbligatoria accanto ai prezzi barrati (finestra di rilevazione aperta dal <span class="num">6 dicembre 2026</span>).
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="mailto:giovannibuco2009@gmail.com?subject=Verifica%20gratuita%20Omnibus%20su%201%20scheda%20prodotto&amp;body=Ciao%20Giovanni%2C%0A%0Avorrei%20ricevere%20l%27anteprima%20gratuita%20Prima%2FDopo%20e%20lo%20storico%20CSV%20per%20questa%20scheda%20prodotto%20in%20sconto%3A%0AURL%3A%20%0A">Verifica gratuita su 1 prodotto</a>
+              <a class="btn btn-secondary" href="#confronto">Confronto Prima / Dopo &#8595;</a>
             </div>
-            <div class="note-30d-ok">Prezzo più basso applicato negli ultimi 30 giorni: 99,00 € (rilevato il 14/12/2026).</div>
+            <p class="hero-trust">
+              <strong>150 € lordi una tantum</strong> · Nessun abbonamento · Pagamento solo a lavoro completato e verificato insieme <span class="num">(art. 2222 c.c.)</span>
+            </p>
           </div>
-        </article>
+
+          <aside class="preview-card" aria-label="Riepilogo rapido del caso dimostrativo ModaVerde Milano">
+            <div class="preview-chrome" aria-hidden="true">
+              <span class="chrome-dots">
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+              </span>
+              <span class="chrome-url">modaverdemilano.it · Anteprima</span>
+            </div>
+            <div class="preview-body">
+              <div class="preview-head">
+                <span class="preview-head-title">Saldi Invernali 5 gennaio 2027</span>
+                <span class="chip-subtle">Finestra 30gg</span>
+              </div>
+
+              <div class="preview-rows">
+                <div class="preview-row preview-row--err">
+                  <span class="preview-row-label">Oggi · Esposizione a rischio</span>
+                  <span class="preview-row-sub">Minimo 30gg assente</span>
+                  <span class="preview-row-price">
+                    <span class="preview-del">149,00 €</span>
+                    <span class="preview-now">89,00 € <span class="preview-pct preview-pct--err">-40%</span></span>
+                  </span>
+                </div>
+                <div class="preview-row preview-row--ok">
+                  <span class="preview-row-label">Dopo · Scheda sistemata</span>
+                  <span class="preview-row-sub">Minimo 30gg: 99,00 € (14/12)</span>
+                  <span class="preview-row-price">
+                    <span class="preview-del">99,00 €</span>
+                    <span class="preview-now">89,00 € <span class="preview-pct preview-pct--ok">-10%</span></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="sparkline-box" aria-hidden="true">
+                <div class="sparkline-label">
+                  <span>06/12 · 119 €</span>
+                  <span>Min 14/12 · 99 €</span>
+                  <span>05/01 · 89 €</span>
+                </div>
+                <svg class="sparkline-svg" viewBox="0 0 320 50">
+                  <line x1="6" y1="34" x2="314" y2="34" stroke="#1B5E43" stroke-width="1" stroke-dasharray="4 3" opacity="0.65" />
+                  <path d="M8,22 L72,22 L116,34 L160,34 L204,22 L248,6 L286,6 L312,41 L312,48 L8,48 Z" fill="#1C3553" fill-opacity="0.08" />
+                  <polyline fill="none" stroke="#1C3553" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+                    points="8,22 72,22 116,34 160,34 204,22 248,6 286,6 312,41" />
+                  <circle cx="8" cy="22" r="3" fill="#1C3553" />
+                  <circle cx="116" cy="34" r="3.5" fill="#1B5E43" stroke="#F8F7F4" stroke-width="1.5" />
+                  <circle cx="248" cy="6" r="3.5" fill="#9F2B23" stroke="#F8F7F4" stroke-width="1.5" />
+                  <circle cx="312" cy="41" r="3.5" fill="#1C3553" stroke="#F8F7F4" stroke-width="1.5" />
+                </svg>
+              </div>
+
+              <div class="preview-foot">
+                <div class="preview-stat">
+                  <span class="preview-stat-k">Tariffa chiavi in mano</span>
+                  <span class="preview-stat-v">150 € lordi</span>
+                  <span class="preview-stat-s">una tantum a negozio</span>
+                </div>
+                <div class="preview-stat">
+                  <span class="preview-stat-k">Sanzioni Art. 17-bis</span>
+                  <span class="preview-stat-v">516 – 3.098 €</span>
+                  <span class="preview-stat-s">AGCM da 5.000 €+</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section class="card" aria-labelledby="sec-grafico">
-      <h2 id="sec-grafico">2. Perché uno screenshot isolato non basta: lo storico cronologico a 30 giorni</h2>
-      <p>
-        Uno screenshot fatto il giorno dei saldi fotografa solo la grafica esposta, ma non dimostra quale sia stato il minimo reale dei 30 giorni precedenti. Il nostro collector salva uno snapshot giornaliero (prezzo di vendita, eventuale barrato e dicitura 30gg) per documentare l'andamento cronologico.
-      </p>
-      <div class="chart-wrap">
-        <svg viewBox="0 0 680 220" role="img" aria-label="Grafico dimostrativo andamento prezzi su 30 giorni">
-          <rect x="0" y="0" width="680" height="220" fill="#f8fafc" />
-          <!-- Grid -->
-          <line x1="60" y1="30" x2="650" y2="30" stroke="#e2e8f0" stroke-width="1" />
-          <line x1="60" y1="80" x2="650" y2="80" stroke="#e2e8f0" stroke-width="1" />
-          <line x1="60" y1="130" x2="650" y2="130" stroke="#e2e8f0" stroke-width="1" />
-          <line x1="60" y1="180" x2="650" y2="180" stroke="#cbd5e1" stroke-width="1.2" />
-          <!-- Y labels -->
-          <text x="12" y="34" font-size="11" fill="#475569">150 €</text>
-          <text x="12" y="84" font-size="11" fill="#475569">125 €</text>
-          <text x="12" y="134" font-size="11" fill="#475569">100 €</text>
-          <text x="18" y="184" font-size="11" fill="#475569">75 €</text>
-          <!-- Min 30d line (99 EUR -> y ~ 132) -->
-          <line x1="60" y1="132" x2="650" y2="132" stroke="#047857" stroke-width="1.5" stroke-dasharray="6,4" />
-          <text x="68" y="150" font-size="11" font-weight="700" fill="#047857">Minimo osservato 30gg: 99,00 € (14/12)</text>
-          <!-- Claimed crossed-out price (149 EUR -> y = 32) -->
-          <line x1="470" y1="32" x2="650" y2="32" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,3" />
-          <text x="440" y="23" font-size="11" font-weight="700" fill="#b91c1c">Barrato esposto: 149,00 €</text>
-          <!-- Real price polyline -->
-          <polyline fill="none" stroke="#1d4ed8" stroke-width="2.6"
-            points="60,92 150,92 230,132 310,132 390,92 470,32 560,152 650,152" />
-          <circle cx="60" cy="92" r="4" fill="#1d4ed8" />
-          <circle cx="150" cy="92" r="4" fill="#1d4ed8" />
-          <circle cx="230" cy="132" r="4" fill="#047857" />
-          <circle cx="310" cy="132" r="4" fill="#047857" />
-          <circle cx="390" cy="92" r="4" fill="#1d4ed8" />
-          <circle cx="470" cy="32" r="4" fill="#b91c1c" />
-          <circle cx="560" cy="152" r="4" fill="#1d4ed8" />
-          <circle cx="650" cy="152" r="4" fill="#1d4ed8" />
-          <!-- X labels -->
-          <text x="50" y="202" font-size="11" fill="#475569">06/12 (Giorno 1)</text>
-          <text x="215" y="202" font-size="11" fill="#475569">14/12 (Min 99 €)</text>
-          <text x="415" y="202" font-size="11" fill="#475569">26/12 (Rialzo 149 €)</text>
-          <text x="550" y="202" font-size="11" fill="#475569">05/01 (Saldi 89 €)</text>
-        </svg>
+    <section id="confronto" class="band">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Confronto in scheda prodotto</span>
+          <h2>Cosa vede il cliente sul sito, prima e dopo la sistemazione</h2>
+          <p>
+            Durante i saldi conta il prezzo più basso applicato nei 30 giorni precedenti, non un listino rialzato pochi giorni prima. Lo stesso capo fittizio — <strong>ModaVerde Milano</strong> — mostra in modo diretto cosa cambia dopo l'intervento.
+          </p>
+        </div>
+
+        <div class="pdp-grid">
+          <article class="pdp-card">
+            <div class="pdp-banner pdp-banner--err">
+              <svg class="pdp-banner-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" />
+              </svg>
+              <span>Prima · Esposizione a rischio</span>
+            </div>
+            <div class="pdp-content">
+              <div class="pdp-top">
+                <div class="pdp-thumb" aria-hidden="true">
+                  <svg viewBox="0 0 72 86">
+                    <path d="M24,12 L13,20 L7,56 L17,58 L20,38 L21,76 L51,76 L52,38 L55,58 L65,56 L59,20 L48,12 L42,16 L36,24 L30,16 Z" fill="#B8986E" stroke="#8C6F49" stroke-width="1.2" stroke-linejoin="round" />
+                    <path d="M24,12 L36,38 L48,12 L42,16 L36,25 L30,16 Z" fill="#D2B692" stroke="#8C6F49" stroke-width="1" stroke-linejoin="round" />
+                    <path d="M36,38 L36,76" stroke="#8C6F49" stroke-width="1.1" />
+                    <circle cx="32.5" cy="48" r="1.4" fill="#5D472E" />
+                    <circle cx="39.5" cy="48" r="1.4" fill="#5D472E" />
+                    <circle cx="32.5" cy="58" r="1.4" fill="#5D472E" />
+                    <circle cx="39.5" cy="58" r="1.4" fill="#5D472E" />
+                    <rect x="23" y="61" width="9.5" height="2.4" rx="1" fill="#9B7D56" />
+                    <rect x="39.5" y="61" width="9.5" height="2.4" rx="1" fill="#9B7D56" />
+                    <ellipse cx="36" cy="80" rx="22" ry="2.2" fill="#171614" opacity="0.08" />
+                  </svg>
+                </div>
+                <div class="pdp-identity">
+                  <div class="pdp-meta">
+                    <span>ModaVerde Milano · Capospalla</span>
+                    <span class="pdp-sku">SKU MV-8412-CAM</span>
+                  </div>
+                  <h3 class="pdp-title">ModaVerde Milano — Giacca Lana Merinos</h3>
+                  <div class="pdp-variant">
+                    <span class="swatch" aria-hidden="true"></span>
+                    <span>Cammello · 100% Lana Merinos</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pdp-sizes" aria-label="Taglie disponibili: XS, S, M selezionata, L, XL">
+                <span class="size-label">Taglia:</span>
+                <span class="size-chip" aria-hidden="true">XS</span>
+                <span class="size-chip" aria-hidden="true">S</span>
+                <span class="size-chip size-chip--active" aria-hidden="true">M</span>
+                <span class="size-chip" aria-hidden="true">L</span>
+                <span class="size-chip" aria-hidden="true">XL</span>
+              </div>
+
+              <div class="pdp-price-bar">
+                <span class="sr-only">Prezzo barrato esposto:</span>
+                <del class="price-old">149,00 €</del>
+                <span class="sr-only">Prezzo scontato:</span>
+                <span class="price-now">89,00 €</span>
+                <span class="disc-badge disc-badge--err">-40%</span>
+              </div>
+
+              <div class="pdp-callout pdp-callout--err">
+                <span class="pdp-callout-title">Dicitura minimo 30 giorni assente</span>
+                Il barrato <span class="num">149,00 €</span> ignora che il <span class="num">14/12/2026</span> la giacca era venduta a <span class="num">99,00 €</span>: lo sconto reale sul minimo 30gg è <span class="num">-10%</span>, non <span class="num">-40%</span>.
+              </div>
+
+              <p class="pdp-foot">Scheda dimostrativa statica · Dati fittizi</p>
+            </div>
+          </article>
+
+          <article class="pdp-card">
+            <div class="pdp-banner pdp-banner--ok">
+              <svg class="pdp-banner-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+              <span>Dopo · Scheda sistemata</span>
+            </div>
+            <div class="pdp-content">
+              <div class="pdp-top">
+                <div class="pdp-thumb" aria-hidden="true">
+                  <svg viewBox="0 0 72 86">
+                    <path d="M24,12 L13,20 L7,56 L17,58 L20,38 L21,76 L51,76 L52,38 L55,58 L65,56 L59,20 L48,12 L42,16 L36,24 L30,16 Z" fill="#B8986E" stroke="#8C6F49" stroke-width="1.2" stroke-linejoin="round" />
+                    <path d="M24,12 L36,38 L48,12 L42,16 L36,25 L30,16 Z" fill="#D2B692" stroke="#8C6F49" stroke-width="1" stroke-linejoin="round" />
+                    <path d="M36,38 L36,76" stroke="#8C6F49" stroke-width="1.1" />
+                    <circle cx="32.5" cy="48" r="1.4" fill="#5D472E" />
+                    <circle cx="39.5" cy="48" r="1.4" fill="#5D472E" />
+                    <circle cx="32.5" cy="58" r="1.4" fill="#5D472E" />
+                    <circle cx="39.5" cy="58" r="1.4" fill="#5D472E" />
+                    <rect x="23" y="61" width="9.5" height="2.4" rx="1" fill="#9B7D56" />
+                    <rect x="39.5" y="61" width="9.5" height="2.4" rx="1" fill="#9B7D56" />
+                    <ellipse cx="36" cy="80" rx="22" ry="2.2" fill="#171614" opacity="0.08" />
+                  </svg>
+                </div>
+                <div class="pdp-identity">
+                  <div class="pdp-meta">
+                    <span>ModaVerde Milano · Capospalla</span>
+                    <span class="pdp-sku">SKU MV-8412-CAM</span>
+                  </div>
+                  <h3 class="pdp-title">ModaVerde Milano — Giacca Lana Merinos</h3>
+                  <div class="pdp-variant">
+                    <span class="swatch" aria-hidden="true"></span>
+                    <span>Cammello · 100% Lana Merinos</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pdp-sizes" aria-label="Taglie disponibili: XS, S, M selezionata, L, XL">
+                <span class="size-label">Taglia:</span>
+                <span class="size-chip" aria-hidden="true">XS</span>
+                <span class="size-chip" aria-hidden="true">S</span>
+                <span class="size-chip size-chip--active" aria-hidden="true">M</span>
+                <span class="size-chip" aria-hidden="true">L</span>
+                <span class="size-chip" aria-hidden="true">XL</span>
+              </div>
+
+              <div class="pdp-price-bar">
+                <span class="sr-only">Prezzo minimo 30 giorni:</span>
+                <del class="price-old">99,00 €</del>
+                <span class="sr-only">Prezzo scontato:</span>
+                <span class="price-now">89,00 €</span>
+                <span class="disc-badge disc-badge--ok">-10%</span>
+              </div>
+
+              <div class="pdp-callout pdp-callout--ok">
+                <span class="pdp-callout-title">Prezzo più basso applicato negli ultimi 30 giorni: <span class="num">99,00 €</span> (rilevato il <span class="num">14/12/2026</span>)</span>
+                Dicitura automatica visibile solo sui prodotti in sconto e allineata allo storico cronologico registrato.
+              </div>
+
+              <p class="pdp-foot">Scheda dimostrativa statica · Dati fittizi</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="card" aria-labelledby="sec-pdf">
-      <h2 id="sec-pdf">3. Struttura del PDF Visivo White-Label (1 Cliente per Documento)</h2>
-      <p>
-        Ogni web agency riceve un <strong>PDF dedicato al singolo negozio (2–3 pagine)</strong>, senza archivi multi-negozio. Su richiesta forniamo anche l'export tabellare CSV o una vista privata in sola lettura.
-      </p>
-      <div class="pdf-pages">
-        <div class="pdf-page">
-          <strong>Sezione 1 — Sintesi &amp; KPI</strong>
-          <span>Esito display attuale, prezzo di vendita vs riferimento esposto, giorni raccolti su 30 e minimo osservato.</span>
+    <section id="storico" class="band band--alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Serie cronologica 30 giorni</span>
+          <h2>Perché uno screenshot fatto il giorno dei saldi non basta</h2>
+          <p>
+            Una cattura isolata del <span class="num">5 gennaio</span> fotografa solo il prezzo esposto quel giorno. Solo uno storico cronologico con data e ora dimostra quale sia stato il minimo reale delle quattro settimane precedenti.
+          </p>
         </div>
-        <div class="pdf-page">
-          <strong>Sezione 2 — Prova Visiva Browser</strong>
-          <span>Ritaglio reale della scheda prodotto catturato con browser automatico (banner cookie gestito) + campi JSON-LD/DOM.</span>
-        </div>
-        <div class="pdf-page">
-          <strong>Sezione 3 — Storico &amp; Fix CMS</strong>
-          <span>Grafico cronologico, tabella checkpoint e snippet tecnico mirato per il solo CMS rilevato (Shopify, WooCommerce, PrestaShop o Magento).</span>
-        </div>
+
+        <figure class="chart-card">
+          <figcaption class="chart-head">
+            <span class="chart-title">Andamento prezzi simulato — Giacca Lana Merinos (ModaVerde Milano)</span>
+            <span class="chart-sub">Finestra 30 giorni: <span class="nowrap-range num">06/12/2026 – 05/01/2027</span> · Valori in euro</span>
+            <ul class="chart-legend" aria-label="Legenda del grafico">
+              <li class="legend-item"><span class="legend-swatch" aria-hidden="true"></span><span>Prezzo di vendita osservato</span></li>
+              <li class="legend-item"><span class="legend-swatch legend-swatch--ok" aria-hidden="true"></span><span>Minimo 30gg (<span class="num">99,00 €</span>)</span></li>
+              <li class="legend-item"><span class="legend-swatch legend-swatch--err" aria-hidden="true"></span><span>Barrato gonfiato (<span class="num">149,00 €</span>)</span></li>
+            </ul>
+          </figcaption>
+
+          <div class="chart-svg-wrap">
+            <svg class="chart-svg" viewBox="0 0 560 272" role="img" aria-labelledby="chart-title chart-desc">
+              <title id="chart-title">Grafico storico prezzi 30 giorni per ModaVerde Milano — Giacca Lana Merinos</title>
+              <desc id="chart-desc">Andamento simulato dal 6 dicembre 2026 al 5 gennaio 2027: 119 euro il 6 dicembre, minimo 30 giorni di 99 euro il 14 dicembre, rialzo a 149 euro il 26 dicembre e prezzo saldi di 89 euro il 5 gennaio.</desc>
+
+              <!-- Horizontal guide lines -->
+              <line x1="66" y1="54" x2="536" y2="54" stroke="#E5E1D8" stroke-width="1" />
+              <line x1="66" y1="104" x2="536" y2="104" stroke="#E5E1D8" stroke-width="1" />
+              <line x1="66" y1="154" x2="536" y2="154" stroke="#E5E1D8" stroke-width="1" />
+              <line x1="66" y1="204" x2="536" y2="204" stroke="#B5AFA2" stroke-width="1.25" />
+
+              <!-- Y-axis labels -->
+              <text class="svg-tick" x="56" y="59" text-anchor="end">150 €</text>
+              <text class="svg-tick" x="56" y="109" text-anchor="end">125 €</text>
+              <text class="svg-tick" x="56" y="159" text-anchor="end">100 €</text>
+              <text class="svg-tick" x="56" y="209" text-anchor="end">75 €</text>
+
+              <!-- Soft area under price series -->
+              <path d="M66,116 L128,116 L190,156 L252,156 L314,116 L376,56 L468,56 L530,176 L530,204 L66,204 Z" fill="#1C3553" fill-opacity="0.06" />
+
+              <!-- Threshold: Min 30d = 99 EUR (y=156) -->
+              <line x1="66" y1="156" x2="536" y2="156" stroke="#1B5E43" stroke-width="1.75" stroke-dasharray="5 4" />
+
+              <!-- Threshold: Inflated crossed-out = 149 EUR (y=56) -->
+              <line x1="376" y1="56" x2="536" y2="56" stroke="#9F2B23" stroke-width="1.75" stroke-dasharray="4 3" />
+
+              <!-- Price curve -->
+              <polyline fill="none" stroke="#1C3553" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round"
+                points="66,116 128,116 190,156 252,156 314,116 376,56 468,56 530,176" />
+
+              <!-- Key data points -->
+              <circle cx="66" cy="116" r="4.5" fill="#1C3553" stroke="#FDFCFA" stroke-width="2" />
+              <circle cx="190" cy="156" r="5.5" fill="#1B5E43" stroke="#FDFCFA" stroke-width="2" />
+              <circle cx="252" cy="156" r="4" fill="#1B5E43" stroke="#FDFCFA" stroke-width="1.5" />
+              <circle cx="376" cy="56" r="5.5" fill="#9F2B23" stroke="#FDFCFA" stroke-width="2" />
+              <circle cx="468" cy="56" r="4" fill="#9F2B23" stroke="#FDFCFA" stroke-width="1.5" />
+              <circle cx="530" cy="176" r="5.5" fill="#1C3553" stroke="#FDFCFA" stroke-width="2" />
+
+              <!-- Rounded annotation chips -->
+              <rect x="358" y="18" width="178" height="26" rx="6" fill="#F9EEEC" stroke="#E8C5C0" stroke-width="1" />
+              <text class="svg-chip-text" x="447" y="35.5" text-anchor="middle" fill="#9F2B23">Barrato 149 € (26/12)</text>
+
+              <rect x="146" y="168" width="150" height="26" rx="6" fill="#ECF5F0" stroke="#BFE0CF" stroke-width="1" />
+              <text class="svg-chip-text" x="221" y="185.5" text-anchor="middle" fill="#1B5E43">Min 30gg: 99 €</text>
+
+              <rect x="412" y="168" width="102" height="26" rx="6" fill="#EDF1F6" stroke="#C5D0DF" stroke-width="1" />
+              <text class="svg-chip-text" x="463" y="185.5" text-anchor="middle" fill="#1C3553">Saldi 89 €</text>
+
+              <!-- X-axis ticks & labels -->
+              <line x1="66" y1="204" x2="66" y2="210" stroke="#B5AFA2" stroke-width="1.25" />
+              <line x1="190" y1="204" x2="190" y2="210" stroke="#B5AFA2" stroke-width="1.25" />
+              <line x1="376" y1="204" x2="376" y2="210" stroke="#B5AFA2" stroke-width="1.25" />
+              <line x1="530" y1="204" x2="530" y2="210" stroke="#B5AFA2" stroke-width="1.25" />
+
+              <text class="svg-date" x="66" y="232" text-anchor="start" fill="#171614">06/12</text>
+              <text class="svg-date-sub" x="66" y="256" text-anchor="start">Giorno 1</text>
+
+              <text class="svg-date" x="190" y="232" text-anchor="middle" fill="#1B5E43">14/12</text>
+              <text class="svg-date-sub" x="190" y="256" text-anchor="middle">Minimo</text>
+
+              <text class="svg-date" x="376" y="232" text-anchor="middle" fill="#9F2B23">26/12</text>
+              <text class="svg-date-sub" x="376" y="256" text-anchor="middle">Rialzo</text>
+
+              <text class="svg-date" x="530" y="232" text-anchor="end" fill="#171614">05/01</text>
+              <text class="svg-date-sub" x="530" y="256" text-anchor="end">Saldi</text>
+            </svg>
+          </div>
+
+          <table class="checkpoint-table">
+            <caption class="sr-only">Punti chiave dello storico prezzi simulato dal 6 dicembre 2026 al 5 gennaio 2027</caption>
+            <thead>
+              <tr>
+                <th scope="col">Data</th>
+                <th scope="col" class="col-price">Prezzo</th>
+                <th scope="col">Evento registrato</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-date">06/12/2026</td>
+                <td class="col-price">119,00 €</td>
+                <td class="cell-note">Apertura della finestra di rilevazione a 30 giorni.</td>
+              </tr>
+              <tr class="row-min">
+                <td class="col-date">14/12/2026</td>
+                <td class="col-price">99,00 €</td>
+                <td class="cell-note">Prezzo più basso osservato nel periodo (base corretta per i saldi).</td>
+              </tr>
+              <tr class="row-high">
+                <td class="col-date">26/12/2026</td>
+                <td class="col-price">149,00 €</td>
+                <td class="cell-note">Rialzo pre-saldi esposto poi impropriamente come prezzo barrato.</td>
+              </tr>
+              <tr>
+                <td class="col-date">05/01/2027</td>
+                <td class="col-price">89,00 €</td>
+                <td class="cell-note">Prezzo saldi: <span class="num">-10%</span> sul minimo reale (<span class="num">99,00 €</span>), non <span class="num">-40%</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="chart-note">Dati interamente fittizi a scopo illustrativo. Nel servizio reale ogni rilevazione viene salvata con data e ora in formato CSV.</p>
+        </figure>
       </div>
-      <pre><code>{% if product.compare_at_price &gt; product.price %}
-  {% assign min_30d = product.metafields.custom.omnibus_min_30d %}
-  {% if min_30d != blank %}
-    &lt;p class="omnibus-30d"&gt;Prezzo più basso ultimi 30 gg: {{ min_30d | money }}&lt;/p&gt;
-  {% endif %}
-{% endif %}</code></pre>
     </section>
 
-    <section class="cta-box" aria-labelledby="sec-collab">
-      <h2 id="sec-collab">4. Collaborazione Occasionale Una Tantum (Web Agency &amp; E-commerce)</h2>
-      <p>
-        Formula senza abbonamenti ricorrenti né costi fissi: sia le <strong>Web Agency</strong> (in modalità white-label per i propri clienti) sia i <strong>singoli negozi e-commerce italiani</strong> possono richiedere una prima verifica dimostrativa su 1 scheda prodotto in sconto e ricevere un PDF visivo dedicato su risposta.
-      </p>
-      <div class="kpi-list">
-        <div class="kpi">
-          <b>150 € lordi una tantum</b>
-          <small>Prestazione occasionale art. 2222 c.c. (120 € netti + 30 € ritenuta per sostituti d'imposta; + 2 € bollo su ricevuta)</small>
+    <section id="intervento" class="band">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Intervento chiavi in mano</span>
+          <h2>Cosa include la sistemazione a 150 € lordi una tantum</h2>
+          <p>
+            Nessun abbonamento, nessun plugin da configurare in autonomia e nessuno snippet da incollare a mano. Gestiamo l'intervento tecnico completo in tre passaggi ordinati.
+          </p>
         </div>
-        <div class="kpi">
-          <b>350 € – 600 € rivendita</b>
-          <small>Margine operativo tipico per l'agenzia sul pacchetto pre-saldi</small>
+
+        <div class="service-grid">
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-badge" aria-hidden="true">01</span>
+              <div class="step-body">
+                <h3>Backup e accesso sicuro</h3>
+                <p>
+                  Ogni intervento inizia <strong>previo backup completo (file e database)</strong> e tramite un <strong>utente temporaneo dedicato</strong> — mai la password principale. Al termine della verifica finale vi confermiamo subito di rimuovere l'account.
+                </p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-badge" aria-hidden="true">02</span>
+              <div class="step-body">
+                <h3>Configurazione storico 30 giorni e dicitura Omnibus</h3>
+                <p>
+                  Configurazione dello storico automatico dei 30 giorni e visualizzazione corretta della dicitura <em>"Prezzo più basso negli ultimi 30 giorni"</em> accanto ai prezzi barrati (nascosta automaticamente sui prodotti a prezzo pieno). Intervento diretto su <strong>WooCommerce / PrestaShop</strong>; su <strong>staging o in affiancamento al referente tecnico</strong> per <strong>Magento / Custom</strong>, con supporto anche per <strong>Shopify</strong>.
+                </p>
+                <p class="step-note">
+                  Specifica trasparente: il registro interno parte dal giorno dell'installazione, mentre lo storico CSV allegato copre i giorni già rilevati in precedenza.
+                </p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-badge" aria-hidden="true">03</span>
+              <div class="step-body">
+                <h3>Verifica finale e consegna</h3>
+                <p>
+                  Controllo su <strong>desktop, mobile, varianti (taglie/colori) e carrello/checkout</strong> su prodotti scontati e a prezzo pieno. Consegna dello <strong>storico CSV</strong> e del <strong>report visivo di verifica finale</strong>.
+                </p>
+                <p class="step-note">
+                  Intervento tipico da 1–2 ore operative, completato entro 24–48 ore dall'accesso.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="fiscal-card" aria-labelledby="fiscal-heading">
+            <div class="fiscal-eyebrow">Formula economica</div>
+            <div class="fiscal-price">
+              <span class="fiscal-amount">150 € lordi</span>
+              <span class="fiscal-unit">una tantum</span>
+            </div>
+            <p class="fiscal-intro">
+              Per singolo negozio. Pagamento tramite bonifico <strong>solo a lavoro completato e verificato insieme</strong>, con ricevuta di prestazione occasionale ex art. 2222 c.c.
+            </p>
+            <h3 id="fiscal-heading">Dettaglio ricevuta fiscale</h3>
+            <ul class="fiscal-list">
+              <li class="fiscal-row">
+                <span class="fiscal-row-title">S.r.l., S.n.c. e regimi ordinari (sostituti d'imposta)</span>
+                <span class="num">120,00 €</span> netti + <span class="num">30,00 €</span> ritenuta F24 (cod. <span class="num">1040</span>) + <span class="num">2,00 €</span> bollo = <strong><span class="num">122,00 €</span> bonificati</strong>.
+              </li>
+              <li class="fiscal-row">
+                <span class="fiscal-row-title">Regimi forfettari (non sostituti d'imposta)</span>
+                <span class="num">150,00 €</span> + <span class="num">2,00 €</span> bollo = <strong><span class="num">152,00 €</span> bonificati</strong> (nessuna ritenuta).
+              </li>
+            </ul>
+          </aside>
         </div>
-        <div class="kpi">
-          <b>Supporto Tecnico</b>
-          <small>Documento informativo tecnico, non sostituisce la consulenza legale</small>
-        </div>
-      </div>
-      <div class="cta-actions">
-        <a class="cta-btn" href="mailto:giovannibuco2009@gmail.com?subject=Richiesta%20verifica%20tecnica%20Omnibus%20Sentinel&amp;body=Ciao%20Giovanni%2C%0A%0Avorrei%20richiedere%20una%20verifica%20dimostrativa%20su%20questa%20scheda%20prodotto%3A%0AURL%3A%20%0A">Richiedi una verifica dimostrativa su 1 prodotto</a>
-        <span class="cta-fallback">Oppure scrivi a <a href="mailto:giovannibuco2009@gmail.com">giovannibuco2009@gmail.com</a></span>
       </div>
     </section>
 
-    <footer>
-      <strong>Nota di trasparenza:</strong> Pagina statica dimostrativa di esempio tecnico (zero cookie, zero analytics, zero moduli di pagamento online). Contatto diretto: <a href="mailto:giovannibuco2009@gmail.com">giovannibuco2009@gmail.com</a>. Le eventuali collaborazioni occasionali una tantum sono gestite su richiesta diretta con ricevuta ex art. 2222 c.c. (con ritenuta d'acconto 20% per i soggetti sostituti d'imposta).
-    </footer>
+    <section id="agenzie" class="band band--alt">
+      <div class="container">
+        <div class="agency-grid">
+          <div class="agency-copy">
+            <span class="kicker">Modalità White-Label per Web Agency</span>
+            <h2>Eseguiamo l'intervento senza occupare i vostri sviluppatori</h2>
+            <p>
+              A fine dicembre i team tecnici delle agenzie sono già pieni. Gestiamo noi la sistemazione Omnibus dei vostri clienti in modalità white-label, consegnando report e storico CSV pronti per il vostro marchio.
+            </p>
+            <ul class="agency-points">
+              <li>Nessun contatto diretto con il vostro cliente finale.</li>
+              <li>Tariffa fissa una tantum, negozio per negozio, senza vincoli.</li>
+              <li>Documentazione visiva finale pronta da inoltrare con il vostro brand.</li>
+            </ul>
+          </div>
+
+          <div class="margin-card">
+            <div class="margin-card-title">Economia tipica per singolo negozio</div>
+            <dl class="margin-list">
+              <div class="margin-row">
+                <dt>Costo intervento agenzia<small>Ricevuta occasionale art. 2222 c.c.</small></dt>
+                <dd>150 €</dd>
+              </div>
+              <div class="margin-row">
+                <dt>Rivendita pacchetto pre-saldi<small>Fascia proposta al cliente finale</small></dt>
+                <dd>350–500 €</dd>
+              </div>
+              <div class="margin-row margin-row--highlight">
+                <dt>Margine netto agenzia<small>Senza sottrarre ore al team interno</small></dt>
+                <dd>+200–350 €</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="verifica" class="cta-section">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-grid">
+            <div>
+              <span class="cta-kicker">Prima verifica senza impegno</span>
+              <h2>Richiedi una verifica gratuita su 1 scheda prodotto</h2>
+              <p>
+                Scriveteci indicando 1 URL di una scheda prodotto attualmente in sconto (vostra o di un cliente dell'agenzia). Vi rispondiamo con:
+              </p>
+              <ul class="cta-bullets">
+                <li><strong>Anteprima visiva Prima/Dopo</strong> dell'errore rilevato;</li>
+                <li><strong>File CSV</strong> con lo storico prezzi già raccolto;</li>
+                <li>Zero impegno e <strong>nessuna modifica al sito</strong> richiesta.</li>
+              </ul>
+            </div>
+
+            <div class="cta-action-box">
+              <a class="btn btn-on-dark" href="mailto:giovannibuco2009@gmail.com?subject=Verifica%20gratuita%20Omnibus%20su%201%20scheda%20prodotto&amp;body=Ciao%20Giovanni%2C%0A%0Avorrei%20ricevere%20l%27anteprima%20gratuita%20Prima%2FDopo%20e%20lo%20storico%20CSV%20per%20questa%20scheda%20prodotto%20in%20sconto%3A%0AURL%3A%20%0A">Invia 1 URL per la verifica gratuita</a>
+              <p class="cta-mail-note">
+                Oppure scrivi a<br>
+                <a class="cta-mail-link" href="mailto:giovannibuco2009@gmail.com">giovannibuco2009@gmail.com</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <p>
+            <strong>Ambito del servizio:</strong> supporto tecnico informatico operativo per la configurazione dello storico prezzi e della dicitura Omnibus; non costituisce consulenza legale e non sostituisce il parere di un professionista abilitato.
+          </p>
+          <p>
+            <strong>Dati e privacy:</strong> il caso "ModaVerde Milano" usa dati interamente fittizi a scopo illustrativo. Pagina statica: zero cookie, zero analytics, zero tracciamento e zero moduli di pagamento online.
+          </p>
+        </div>
+        <div>
+          <p>
+            Contatto diretto: <a class="footer-email" href="mailto:giovannibuco2009@gmail.com">giovannibuco2009@gmail.com</a>
+          </p>
+          <p>
+            Collaborazioni una tantum gestite con ricevuta di prestazione occasionale ex art. 2222 c.c.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
